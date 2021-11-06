@@ -206,7 +206,7 @@ public final class ItemStack {
 }
 ```
 
-To avoid this issue, you'll need to use what's called an `AccessTransformer` which is built into ForgeGradle.
+To avoid this issue, you can use what's called an `AccessTransformer` which is built into ForgeGradle.
 
 Here's how you'd remove the `final` flag from the ItemStack class using an AccessTransformer config:
 
@@ -216,6 +216,15 @@ public-f net.minecraft.item.ItemStack
 
 The `-f` will remove the `final` flag from the class. All that's left to do is re-sync the gradle project and let ForgeGradle apply the transformation.
 
+
+Another, simpler approach would be casting the instance of `ItemStack` to an `Object`, and then casting to `ItemStackBridge`.
+*Thanks, [LlamaLad7](https://github.com/LlamaLad7).*
+
+```java
+public ItemStackBridge bridge$getItem() {
+    return (ItemStackBridge)((Object) getItem());
+}
+```
 
 
 

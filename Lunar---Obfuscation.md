@@ -110,7 +110,7 @@ for (int index = 0; index < originalNode.methods.size() - 1; index++) {
 
 > Notes: <br />
 > - 
-> We are using the `originalNode`'s count for fields and methods, this is done to ensure we don't get an `IndexOutOfBoundsException` since Mixins may have added more fields / methods to the patched class, which the original node does not have.
+> We are using the `originalNode`'s count for fields and methods, this is done to ensure we don't get an `IndexOutOfBoundsException` since Mixins may have added more fields / methods to the patched class, which the original node does not contain.
 > <br />  <br /> 
 
 
